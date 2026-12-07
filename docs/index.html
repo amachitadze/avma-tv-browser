@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AvMa TV Browser: ბრაუზერი Google TV და Fire TV-სთვის</title>
+<meta name="description" content="AvMa TV Browser: მარტივი ბრაუზერი დიდი ეკრანისთვის. მაუსის კურსორი პულტით, ტელეფონი როგორც ტრეკპადი, რეკლამის ბლოკირება, ჩანართები და უსაფრთხო განახლება.">
+<meta name="theme-color" content="#0A0A1C">
+<meta property="og:title" content="AvMa TV Browser">
+<meta property="og:description" content="ბრაუზერი Google TV და Fire TV-სთვის: კურსორი პულტით, ტელეფონი როგორც ტრეკპადი, რეკლამის ბლოკირება.">
+<meta property="og:image" content="img/main.png">
+<style>
+:root{
+  --bg:#0A0A1C;--surf:rgba(255,255,255,.055);--surf2:rgba(255,255,255,.09);--line:rgba(255,255,255,.10);
+  --txt:#F4F3FF;--soft:#B3B0DE;--dim:#7B78AC;--acc:#8B83FF;--acc2:#B6B0FF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Georgian",sans-serif;line-height:1.6;
+  background-image:radial-gradient(90% 50% at 50% -5%,#2F2A7C 0%,rgba(47,42,124,0) 70%);background-repeat:no-repeat}
+a{color:var(--acc2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:18px;color:var(--txt);text-decoration:none}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#8B83FF,#3C3489);display:grid;place-items:center}
+.logo svg{width:18px;height:18px;fill:#fff}
+nav.links a{color:var(--soft);text-decoration:none;margin-left:22px;font-size:15px}
+nav.links a:hover{color:var(--txt)}
+.hero{text-align:center;padding:48px 0 30px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13.5px;color:var(--soft)}
+.badge i{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 10px #4ADE80}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.1;margin:20px 0 14px;font-weight:700;letter-spacing:-.5px}
+h1 span{background:linear-gradient(135deg,#C9C4FF,#8B83FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:680px;margin:0 auto;font-size:clamp(16px,2.2vw,19px);color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:16px;font-weight:600;font-size:16px;text-decoration:none}
+.btn.p{background:linear-gradient(135deg,#B6B0FF,#8B83FF);color:#16124A;box-shadow:0 10px 36px rgba(139,131,255,.4)}
+.btn.s{background:var(--surf);border:1px solid var(--line);color:var(--txt)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.small{font-size:13.5px;color:var(--dim)}
+.shot{border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55);width:100%;display:block}
+.heroshot{margin:40px auto 0;max-width:960px}
+section{padding:70px 0 10px}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 10px;letter-spacing:-.3px}
+.sub{color:var(--soft);max-width:640px;margin:0 0 34px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:24px}
+.card h3{margin:14px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.ic{width:44px;height:44px;border-radius:14px;background:rgba(139,131,255,.18);display:grid;place-items:center}
+.ic svg{width:24px;height:24px;fill:var(--acc2)}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.split.rev{grid-template-columns:.9fr 1.1fr}
+.phones{display:flex;gap:14px;justify-content:center}
+.phones img{width:32%;max-width:230px;border-radius:22px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.phones img:nth-child(2){transform:translateY(26px)}
+ul.ck{list-style:none;padding:0;margin:16px 0 0}
+ul.ck li{padding:7px 0 7px 30px;position:relative;color:var(--soft)}
+ul.ck li::before{content:"";position:absolute;left:0;top:14px;width:16px;height:16px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.3 4.7-4.8' fill='none' stroke='%2316124A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{counter-increment:s;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:18px 20px 18px 66px;position:relative}
+.step::before{content:counter(s);position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#B6B0FF,#8B83FF);color:#16124A;font-weight:700;display:grid;place-items:center}
+.step b{display:block;margin-bottom:2px}
+.step span b,.step p b{display:inline;margin:0}
+.step span,.step p{color:var(--soft);font-size:15px;margin:0}
+.addr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;background:#05050F;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.addr code{background:none;padding:0;word-break:break-all;color:#D9D6FF;flex:1;min-width:200px}
+.addr button{border:0;background:rgba(139,131,255,.25);color:#fff;font:inherit;font-size:14px;padding:8px 14px;border-radius:10px;cursor:pointer}
+code,pre{font-family:ui-monospace,Consolas,monospace}
+pre{background:#05050F;border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow:auto;color:#D9D6FF;font-size:13.5px;margin:10px 0 0}
+code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:7px;font-size:.92em}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--surf);color:var(--soft);font:inherit;font-size:15px;padding:10px 18px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:rgba(139,131,255,.22);color:#fff;border-color:rgba(139,131,255,.5)}
+.pane{display:none}.pane.on{display:block}
+details{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::after{content:"+";float:right;color:var(--acc2)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin:10px 0 0;font-size:15px}
+.note{border-left:3px solid #EF9F27;background:rgba(239,159,39,.08);padding:14px 18px;border-radius:0 14px 14px 0;color:#F3D8A6;font-size:15px;margin-top:16px}
+footer{margin-top:80px;padding:34px 0 50px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
+footer a{color:var(--soft)}
+@media(max-width:820px){.split,.split.rev{grid-template-columns:1fr}.phones img:nth-child(2){transform:none}nav.links{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1 3.1V11H7.1A5 5 0 0111 5.1zM13 5.1A5 5 0 0116.9 11H13zM13 13h3.9A5 5 0 0113 18.9zM11 18.9A5 5 0 017.1 13H11z"/></svg></span>AvMa TV Browser</a>
+    <nav class="links"><a href="#features">შესაძლებლობები</a><a href="#remote">ტელეფონი</a><a href="#install">დაყენება</a><a href="#launcher">ლაუნჩერი</a><a href="#faq">კითხვები</a></nav>
+  </header>
+
+  <div class="hero">
+    <span class="badge"><i></i><span id="ver">უახლესი ვერსია</span></span>
+    <h1>ინტერნეტი<br><span>დიდ ეკრანზე</span></h1>
+    <p class="lead">მარტივი, თანამედროვე ბრაუზერი Google TV, Android TV და Amazon Fire TV-სთვის. კურსორი პულტის ისრებით, ტელეფონი როგორც ტრეკპადი, რეკლამის ბლოკირება და ჩანართები.</p>
+    <div class="cta">
+      <a class="btn p" id="dl" href="https://github.com/amachitadze/avma-tv-browser/releases/latest/download/AvMa-TV-Browser.apk"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"/></svg>ჩამოტვირთვა (APK)</a>
+      <a class="btn s" href="#install">როგორ დავაყენო</a>
+    </div>
+    <div class="small">უფასოა · ღია კოდი · უსაფრთხო განახლება</div>
+    <div class="heroshot"><img class="shot" src="img/main.png" alt="AvMa TV Browser-ის საწყისი გვერდი"></div>
+  </div>
+</div>
+
+<div class="wrap" id="features">
+  <section>
+    <h2>ყველაფერი, რაც ტელევიზორზე ბრაუზინგისთვის გჭირდება</h2>
+    <p class="sub">შექმნილია პულტისთვის: დიდი ღილაკები, სწრაფი მართვა და ფილმების სანახავად მოხერხებული რეჟიმები.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2 3 6-3 1.500-3-6-5 4z"/></svg></div><h3>კურსორი პულტით</h3><p>ორი რეჟიმი: მაუსის კურსორი ისრებით ან პირდაპირი გადასვლა ბმულებზე. სიჩქარე და ზომა იცვლება პარამეტრებში.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zm5 18a1 1 0 100-2 1 1 0 000 2z"/></svg></div><h3>ტელეფონი როგორც პულტი</h3><p>დაასკანე QR და ტელეფონი გახდება ტრეკპადი, კლავიატურა და მედია პულტი. აპი ტელეფონზე არ სჭირდება.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zm6 14h6v2H9z"/></svg></div><h3>საიტის ვერსია</h3><p>Desktop, Tablet ან Phone. აირჩიე ის, რომელიც კონკრეტულ საიტზე უკეთ ჩანს ტელევიზორზე.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.400 9.500-8 11-4.600-1.500-8-6-8-11V5z"/></svg></div><h3>რეკლამის ბლოკირება</h3><p>ბლოკავს რეკლამას და ამომხტარ ფანჯრებს ჰოსტებითაც და ელემენტების დამალვითაც. გამოირჩევა სამი დონე.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 5h14v4h4v10H7v-4H3zm6 6v6h10v-6z"/></svg></div><h3>ჩანართები</h3><p>სამამდე ჩანართი ბარათების სახით ინსტრუმენტთა პანელის ქვეშ. ბოლო სესია აღდგება გახსნისას.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1 14.500L6.500 12l1.400-1.400 3.100 3.100 5.100-5.100 1.400 1.400z"/></svg></div><h3>Cloudflare შემოწმება</h3><p>ბრაუზერი ჩვეულებრივ Chrome-ად წარმოდგება, ამიტომ „დაადასტურე, რომ ადამიანი ხარ“ შემოწმებები მარტივად გადის.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><h3>გააგრძელე ყურება</h3><p>ვიდეო გრძელდება იქიდან, სადაც გაჩერდი. ისტორია, სანიშნეები და სწრაფი ბმულები საწყის გვერდზე.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"/></svg></div><h3>ჩამოტვირთვა და ფაილები</h3><p>ფაილები იწერება პროგრესით, APK-ს კი პირდაპირ ბრაუზერიდან დააყენებ. კარგია ახალი აპების მისაღებად.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 11-6 6H4a8 8 0 108-8z"/></svg></div><h3>უსაფრთხო განახლება</h3><p>ახალი ვერსია მოდის მხოლოდ ამ პროექტის GitHub-იდან და მოწმდება ხელმოწერითაც. უცხო APK არ დაყენდება.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap" id="remote">
+  <section>
+    <div class="split" style="grid-template-columns:.75fr 1.25fr">
+      <div>
+        <h2>ტელეფონი ტრეკპადად</h2>
+        <p class="sub">ბრაუზერში დააჭირე QR ღილაკს, დაასკანე კოდი ტელეფონით და გახსნილ გვერდზე მიიღებ პულტს. დამატებითი აპი არ სჭირდება.</p>
+        <ul class="ck">
+          <li>ტრეკპადი: შეხება დაწკაპუნებაა, ორი თითი გადახვევა</li>
+          <li>კლავიატურა ტელევიზორზე ტექსტის სწრაფად შესატანად</li>
+          <li>Play, პაუზა, ხმა და სრულ ეკრანზე გადასვლა</li>
+          <li>მხოლოდ შენს Wi-Fi ქსელში</li>
+        </ul>
+      </div>
+      <div class="phones">
+        <img src="img/phone.png" alt="ტელეფონის პულტი: ტრეკპადი">
+        <img src="img/phone-buttons.png" alt="ტელეფონის პულტი: ღილაკები">
+        <img src="img/phone-media.png" alt="ტელეფონის პულტი: მედია">
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap" id="install">
+  <section>
+    <h2>როგორ დავაყენო</h2>
+    <p class="sub">ტელევიზორზე გჭირდება უფასო აპი Downloader და ერთი მისამართი. კომპიუტერი არ არის საჭირო. აირჩიე შენი ტელევიზორი:</p>
+    <div class="tabs" id="tabs">
+      <button class="on" data-p="p1">Google TV / Chromecast</button>
+      <button data-p="p2">Amazon Fire TV</button>
+    </div>
+
+    <div class="pane on" id="p1">
+      <div class="steps">
+        <div class="step"><b>ჩართე დეველოპერის პარამეტრები (ერთხელ)</b><span>Settings → System → About → „Android TV OS build“ ან „Build“ დააჭირე OK 7-ჯერ.</span></div>
+        <div class="step"><b>დაუშვი უცნობი აპების დაყენება</b><span>Settings → Apps → Security &amp; restrictions → Unknown sources. ჩართე Downloader-ისთვის.</span></div>
+        <div class="step"><b>დააყენე Downloader</b><span>Google Play Store-ში მოძებნე <b>Downloader</b> და დააჭირე „Install“.</span></div>
+        <div class="step"><b>ჩაწერე მისამართი</b><span>გახსენი Downloader, ჩაწერე ეს ტექსტი, დააჭირე „Go“, ჩამოტვირთვის შემდეგ „Install“:</span>
+          <div class="addr"><code id="a1">github.com/amachitadze/avma-tv-browser/releases/latest/download/AvMa-TV-Browser.apk</code><button data-c="a1">კოპირება</button></div></div>
+      </div>
+    </div>
+
+    <div class="pane" id="p2">
+      <div class="steps">
+        <div class="step"><b>დააყენე Downloader</b><span>Fire TV-ზე გახსენი ძიება, მოძებნე <b>Downloader</b> და დააჭირე „Get“.</span></div>
+        <div class="step"><b>ერთხელ ჩართე ნებართვა</b><span>Settings → My Fire TV → About, შემდეგ მოწყობილობის სახელზე დააჭირე 7-ჯერ. გამოჩნდება Developer options. შედი და „Install unknown apps“-ში ჩართე Downloader.</span></div>
+        <div class="step"><b>ჩაწერე მისამართი</b><span>გახსენი Downloader, ჩაწერე ეს ტექსტი და დააჭირე „Go“. შემდეგ „Install“.</span>
+          <div class="addr"><code id="a2">github.com/amachitadze/avma-tv-browser/releases/latest/download/AvMa-TV-Browser.apk</code><button data-c="a2">კოპირება</button></div></div>
+        <div class="step"><b>გახსენი ბრაუზერი</b><span>AvMa TV Browser გამოჩნდება შენს აპებში.</span></div>
+      </div>
+    </div>
+    <div class="note"><b>თუ ძველი ვერსია გაქვს:</b> ადრინდელი ვერსიები სხვა ხელმოწერითაა გამოშვებული, ამიტომ ერთხელ წაშალე ძველი AvMa TV Browser და დააყენე ახალი. შემდგომ განახლებები უკვე თავისით, უსაფრთხოდ დაყენდება.</div>
+  </section>
+</div>
+
+<div class="wrap" id="launcher">
+  <section>
+    <div class="split rev">
+      <div>
+        <span class="badge">ჩვენი მეორე აპი</span>
+        <h2 style="margin-top:14px">AVMA Launcher</h2>
+        <p class="sub" style="margin-bottom:0">ღამის ცის ლაუნჩერი ტელევიზორისთვის: დიდი საათი, ამინდი, ფოლდერები და ტელეფონი როგორც პულტი. ბრაუზერთან ერთად ერთიან სისტემად მუშაობს.</p>
+        <ul class="ck">
+          <li>აპები ბადეში, ფოლდერები და საკუთარი ფონი</li>
+          <li>საათი და ამინდი მთავარ ეკრანზე</li>
+          <li>ავტომატური განახლება GitHub-იდან</li>
+        </ul>
+        <div class="cta" style="justify-content:flex-start">
+          <a class="btn p" href="https://amachitadze.github.io/avma-tv-launcher/">ლაუნჩერის გვერდი</a>
+          <a class="btn s" href="https://github.com/amachitadze/avma-tv-launcher/releases/latest/download/AVMA-Launcher.apk">APK ჩამოტვირთვა</a>
+        </div>
+        <p class="small" style="margin:12px 0 6px">Downloader-ში ჩასაწერი მისამართი:</p>
+        <div class="addr"><code id="a3">github.com/amachitadze/avma-tv-launcher/releases/latest/download/AVMA-Launcher.apk</code><button data-c="a3">კოპირება</button></div>
+      </div>
+      <a href="https://amachitadze.github.io/avma-tv-launcher/"><img class="shot" src="https://amachitadze.github.io/avma-tv-launcher/img/home.jpg" alt="AVMA Launcher-ის მთავარი ეკრანი"></a>
+    </div>
+  </section>
+</div>
+
+<div class="wrap" id="faq">
+  <section>
+    <h2>ხშირი კითხვები</h2>
+    <p class="sub">მოკლე პასუხები იმაზე, რაც ყველაზე ხშირად ეკითხებათ.</p>
+    <details><summary>როგორ განახლდება ბრაუზერი?</summary><p>პარამეტრებში დააჭირე „განახლება“. ბრაუზერი ამოწმებს ამ პროექტის GitHub Releases-ს, ჩამოტვირთავს APK-ს, ამოწმებს მის კონტროლურ ჯამს და ხელმოწერას და მხოლოდ ამის შემდეგ გთავაზობს დაყენებას.</p></details>
+    <details><summary>Cloudflare-ის შემოწმებაზე გაჭედვა</summary><p>ბრაუზერი ჩვეულებრივი Chrome-ის იდენტობას იყენებს, ამიტომ უმეტეს საიტზე შემოწმება თავისით გადის. თუ მაინც არ გადის, სცადე საიტის ვერსია „Desktop“ და გადატვირთე გვერდი.</p></details>
+    <details><summary>როგორ გავხსნა ახალი ჩანართი?</summary><p>დააჭირე ჩანართების ღილაკს ინსტრუმენტთა პანელზე. იქ ჩანს ბარათები და „ახალი ჩანართი“. მაქსიმუმ სამი ჩანართია, ეს ტელევიზორზე მეხსიერებას ზოგავს.</p></details>
+    <details><summary>რომელ მოწყობილობებზე მუშაობს?</summary><p>Android 8 (API 26) და ზევით: Google TV, Chromecast with Google TV, Android TV და Fire TV (Fire OS 7). გამოცდილია Fire TV-ზე.</p></details>
+    <details><summary>უსაფრთხოა თუ არა?</summary><p>კოდი ღიაა GitHub-ზე. განახლება მხოლოდ ამ პროექტის გამოშვებებიდან მოდის და უნდა ემთხვეოდეს დაყენებული აპის ხელმოწერას. ფაილური წვდომა ვებგვერდებისთვის გამორთულია.</p></details>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <p><a href="https://github.com/amachitadze/avma-tv-browser">GitHub</a> · <a href="https://github.com/amachitadze/avma-tv-browser/releases">ყველა ვერსია</a> · <a href="https://amachitadze.github.io/avma-tv-launcher/">AVMA Launcher</a> · MIT ლიცენზია</p>
+    <p>AvMa TV Browser არ არის დაკავშირებული Google-თან ან Amazon-თან. Google TV, Android TV და Fire TV შესაბამისი კომპანიების სავაჭრო ნიშნებია.</p>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll("#tabs button").forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+    document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id===b.dataset.p)});
+  }
+});
+fetch("https://api.github.com/repos/amachitadze/avma-tv-browser/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(!j)return;
+  document.getElementById("ver").textContent="ვერსია "+String(j.tag_name||"").replace(/^v/,"");
+  var a=(j.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)})[0];if(a)document.getElementById("dl").href=a.browser_download_url;
+}).catch(function(){});
+document.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){var t=document.getElementById(b.dataset.c).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="დაკოპირდა"},function(){var r=document.createRange();r.selectNode(document.getElementById(b.dataset.c));getSelection().removeAllRanges();getSelection().addRange(r)})}});
+</script>
+</body>
+</html>
