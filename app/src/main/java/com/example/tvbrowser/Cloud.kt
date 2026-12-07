@@ -30,7 +30,11 @@ object Cloud {
     }
 
     private fun errBody(c: HttpURLConnection): String =
-        try { c.errorStream?.bufferedReader()?.readText()?.take(200) ?: "" } catch (e: Exception) { "" }
+        try {
+            val t = c.errorStream?.bufferedReader()?.readText() ?: ""
+            val e = try { JSONObject(t).optJSONObject("error") } catch (x: Exception) { null }
+            if (e != null) "[" + e.optString("status") + "] " + e.optString("message").take(300) else t.take(300)
+        } catch (e: Exception) { "" }
 
     private fun missingDb(code: Int, body: String) =
         code == 404 && body.contains("database", true) && body.contains("does not exist", true)
