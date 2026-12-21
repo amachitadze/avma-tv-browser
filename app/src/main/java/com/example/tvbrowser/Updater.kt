@@ -114,8 +114,8 @@ object Updater {
         if (Build.VERSION.SDK_INT >= 28) p.longVersionCode else @Suppress("DEPRECATION") p.versionCode.toLong()
 
     private fun certs(p: PackageInfo): Set<String> {
-        val sigs = if (Build.VERSION.SDK_INT >= 28) p.signingInfo?.apkContentsSigners
-        else @Suppress("DEPRECATION") p.signatures
+        val sigs = (if (Build.VERSION.SDK_INT >= 28) p.signingInfo?.apkContentsSigners else null)
+            ?: @Suppress("DEPRECATION") p.signatures
         return sigs?.map { s -> MessageDigest.getInstance("SHA-256").digest(s.toByteArray()).joinToString("") { "%02x".format(it) } }?.toSet()
             ?: emptySet()
     }
@@ -124,7 +124,7 @@ object Updater {
     @Suppress("DEPRECATION")
     fun trustedCompanion(ctx: Context, apk: File, pkg: String, certSha256: String): Boolean {
         return try {
-            val flags = if (Build.VERSION.SDK_INT >= 28) PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES
+            val flags = if (Build.VERSION.SDK_INT >= 28) (PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES) else PackageManager.GET_SIGNATURES
             val arch = ctx.packageManager.getPackageArchiveInfo(apk.path, flags) ?: return false
             arch.packageName == pkg && certs(arch) == setOf(certSha256)
         } catch (e: Exception) {
