@@ -97,6 +97,9 @@
     <string name="overscan">ეკრანის კიდეების დაცვა (overscan)</string>
     <string name="reload">განახლება</string>
     <string name="update">განახლება</string>
+    <string name="install">დაყენება</string>
+    <string name="install_launcher">AVMA Launcher</string>
+    <string name="launcher_installed">დაყენებულია</string>
     <string name="folder_label">საქაღალდე: %s</string>
     <string name="no_firebase">Firebase-ის გასაღები აპში ჩაშენებული არ არის</string>
     <string name="working">მიმდინარეობს…</string>
