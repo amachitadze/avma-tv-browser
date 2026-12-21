@@ -97,6 +97,9 @@
     <string name="overscan">Screen edge margin (overscan)</string>
     <string name="reload">Reload</string>
     <string name="update">Update</string>
+    <string name="install">Install</string>
+    <string name="install_launcher">AVMA Launcher</string>
+    <string name="launcher_installed">Installed</string>
     <string name="folder_label">Folder: %s</string>
     <string name="no_firebase">Firebase keys are not built into this app</string>
     <string name="working">Working…</string>
