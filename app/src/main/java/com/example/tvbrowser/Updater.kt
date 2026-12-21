@@ -120,6 +120,18 @@ object Updater {
             ?: emptySet()
     }
 
+    /** The downloaded APK is the companion app [pkg], signed with exactly the pinned certificate [certSha256]. */
+    @Suppress("DEPRECATION")
+    fun trustedCompanion(ctx: Context, apk: File, pkg: String, certSha256: String): Boolean {
+        return try {
+            val flags = if (Build.VERSION.SDK_INT >= 28) PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES
+            val arch = ctx.packageManager.getPackageArchiveInfo(apk.path, flags) ?: return false
+            arch.packageName == pkg && certs(arch) == setOf(certSha256)
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     /** The downloaded APK is ours, newer, and signed with the same key as the installed app. */
     @Suppress("DEPRECATION")
     fun trusted(ctx: Context, apk: File): Boolean {

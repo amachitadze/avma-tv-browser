@@ -32,6 +32,8 @@ object SettingsUi {
         val clearHistory: () -> Unit,
         val clearCookies: () -> Unit,
         val onUpdate: () -> Unit,
+        val onLauncher: () -> Unit,
+        val launcherInstalled: Boolean,
         val onGuide: (Boolean) -> Unit,
         val onLang: () -> Unit,
         val host: () -> String?,
@@ -104,6 +106,9 @@ object SettingsUi {
             addView(Ui.heading(ctx, ctx.getString(R.string.update)))
             addView(Ui.row(ctx, ctx.getString(R.string.version), TextView(ctx).apply { text = BuildConfig.VERSION_NAME; setTextColor(Ui.MUTED); px(18f) }))
             addView(Ui.row(ctx, ctx.getString(R.string.new_version), Ui.button(ctx, ctx.getString(R.string.update), true, 16f) { a.onUpdate() }))
+            addView(Ui.row(ctx, "AVMA Launcher",
+                if (a.launcherInstalled) TextView(ctx).apply { text = ctx.getString(R.string.launcher_installed); setTextColor(Ui.MUTED); px(18f) }
+                else Ui.button(ctx, ctx.getString(R.string.install), false, 16f) { a.onLauncher() }))
         }
         return Ui.screen(ctx, ctx.getString(R.string.settings), close, Ui.twoCols(ctx, listOf(mouse, control, update), listOf(browser, blocking, data)))
     }

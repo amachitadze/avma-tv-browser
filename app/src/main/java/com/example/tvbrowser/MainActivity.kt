@@ -75,6 +75,9 @@ class MainActivity : Activity() {
             0xFFFFFFFF.toInt(), 0xFFFFD54A.toInt(), 0xFF6EE7A8.toInt(), 0xFFFF8A7A.toInt()
         )
         const val HOME = "tvb:home"
+        const val LAUNCHER_PKG = "ge.avma.launcher"
+        const val LAUNCHER_REPO = "amachitadze/avma-tv-launcher"
+        const val LAUNCHER_CERT = "2afa1f3a81c84eb18f12d080608b60b18d1ef1c2219d1320186a96c1a6087c70"
         const val START_BASE = "https://tvb.local/"
         const val PICK_FILE = 77
         const val MAX_TABS = 3
@@ -337,6 +340,7 @@ class MainActivity : Activity() {
                 if (s == "tvb") {
                     // only our own start page may use this scheme
                     if (urlOf(v).startsWith(START_BASE) && r.url.host == "add") showAddSite()
+                    if (urlOf(v).startsWith(START_BASE) && r.url.host == "launcher") installLauncher()
                     return true
                 }
                 val pu = urlOf(v)
@@ -615,6 +619,8 @@ class MainActivity : Activity() {
             val l = (t.trim().firstOrNull() ?: '•').uppercaseChar()
             "<a class=t href=\"${esc(u)}\"><i>$l</i>${esc(t.take(22))}</a>"
         }
+        val offer = if (launcherInstalled()) "" else
+            "<a class=\"t add\" href=\"tvb://launcher\"><i>⌂</i>${getString(R.string.install_launcher)}</a>"
         val watch = store.watch().take(6)
         val cont = if (watch.isEmpty()) "" else
             "<h2>${getString(R.string.continue_watching)}</h2><div class=\"g\">" + watch.joinToString("") { w ->
@@ -629,7 +635,7 @@ form{width:50vw}
 input{width:100%;box-sizing:border-box;height:5vw;border-radius:2.5vw;border:.15vw solid #262C36;background:#171B22;color:#F2F4F8;padding:0 2.2vw;font-size:1.8vw}
 input:focus{outline:.25vw solid #6EA8FF}
 .g{display:flex;flex-wrap:wrap;gap:1.6vw;justify-content:center;max-width:80vw}
-.t{width:14vw;height:12vw;box-sizing:border-box;border-radius:2vw;background:#171B22;border:.15vw solid #262C36;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1vw;color:#F2F4F8;text-decoration:none;font-size:1.6vw;font-weight:600}
+.t{text-align:center;width:14vw;height:12vw;box-sizing:border-box;border-radius:2vw;background:#171B22;border:.15vw solid #262C36;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1vw;color:#F2F4F8;text-decoration:none;font-size:1.6vw;font-weight:600}
 .t:focus{outline:.3vw solid #6EA8FF;background:#222833}
 .t i{width:5.4vw;height:5.4vw;border-radius:50%;background:#243049;color:#6EA8FF;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:2.4vw;font-weight:700}
 .t b{display:block;width:80%;height:.5vw;background:#262C36;border-radius:.3vw;overflow:hidden}.t b u{display:block;height:100%;background:#6EA8FF}
@@ -637,7 +643,7 @@ h2{margin:0;font-size:1.8vw;color:#9AA4B2;font-weight:600}.w{width:20vw;font-siz
 .add{border-style:dashed;color:#9AA4B2}.add i{background:transparent;border:.15vw dashed #3A4352;color:#9AA4B2}
 </style></head><body><h1>${getString(R.string.start_title)}</h1>
 <form action="https://www.google.com/search" method="get"><input name="q" placeholder="${getString(R.string.search_hint)}" autocomplete="off"></form>
-$cont<div class="g">$tiles<a class="t add" href="tvb://add"><i>+</i>${getString(R.string.add)}</a></div></body></html>"""
+$cont<div class="g">$tiles<a class="t add" href="tvb://add"><i>+</i>${getString(R.string.add)}</a>$offer</div></body></html>"""
     }
 
     private fun open(url: String) {
@@ -1261,6 +1267,8 @@ $cont<div class="g">$tiles<a class="t add" href="tvb://add"><i>+</i>${getString(
             clearHistory = { store.clearHistory(); toast(getString(R.string.history_cleared)) },
             clearCookies = { CookieManager.getInstance().removeAllCookies(null); web.clearCache(true); toast(getString(R.string.cookies_cleared)) },
             onUpdate = { checkUpdate() },
+            onLauncher = { installLauncher() },
+            launcherInstalled = launcherInstalled(),
             onGuide = { showGuide(it) },
             host = { pageHost },
             onClearWatch = { store.clearWatch(); toast(getString(R.string.watch_cleared)) },
@@ -1353,6 +1361,37 @@ $cont<div class="g">$tiles<a class="t add" href="tvb://add"><i>+</i>${getString(
                 }, 400)
             }
         } catch (_: Exception) {}
+    }
+
+    private fun launcherInstalled(): Boolean = try {
+        packageManager.getPackageInfo(LAUNCHER_PKG, 0); true
+    } catch (e: Exception) { false }
+
+    /** Offers the companion app: downloads the latest AVMA Launcher, checks name and signing key, hands it to the installer. */
+    private fun installLauncher() {
+        if (launcherInstalled()) { toast(getString(R.string.launcher_installed)); return }
+        if (!busy.compareAndSet(false, true)) return
+        toast(getString(R.string.checking))
+        io.execute {
+            try {
+                val rel = Updater.latest(LAUNCHER_REPO)
+                if (rel == null) { runOnUiThread { toast(getString(R.string.update_no_apk)) }; return@execute }
+                val f = File(downloadDir(), "launcher.apk")
+                val ok = Updater.download(rel, f) { p -> progress(getString(R.string.dl_progress, rel.tag, p)) }
+                if (!ok || !Updater.trustedCompanion(this, f, LAUNCHER_PKG, LAUNCHER_CERT)) {
+                    f.delete()
+                    runOnUiThread { toast(getString(R.string.update_untrusted)) }
+                    return@execute
+                }
+                runOnUiThread { installApk(f) }
+            } catch (e: Updater.HttpError) {
+                runOnUiThread { toast(getString(R.string.update_not_found, e.code)) }
+            } catch (e: Exception) {
+                runOnUiThread { toast(getString(R.string.update_failed)) }
+            } finally {
+                busy.set(false)
+            }
+        }
     }
 
     private fun checkUpdate() {
